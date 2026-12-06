@@ -582,31 +582,6 @@ h4 {
   margin-top: 36px;
 }
 
-.checklist {
-  display: grid;
-  gap: 12px;
-  margin-top: 32px;
-  list-style: none;
-}
-
-.checklist li {
-  position: relative;
-  padding-left: 26px;
-  color: #2b3035;
-  font-size: 15px;
-}
-
-.checklist li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.6em;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--ink);
-}
-
 /* Hero flow */
 
 .flow {
