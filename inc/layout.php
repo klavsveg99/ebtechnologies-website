@@ -82,7 +82,7 @@ function ebt_footer(string $base): void
     echo '        <h2 class="footer-heading">Kontakti</h2>' . "\n";
     echo '        <ul class="footer-list">' . "\n";
     echo '          <li><a href="tel:+37129179536">' . EBT_PHONE . '</a></li>' . "\n";
-    echo '          <li><a href="mailto:info@ebtechnologies.lv">info@ebtechnologies.lv</a></li>' . "\n";
+    echo '          <li><a href="mailto:edgars.babris@ebtechnologies.lv">edgars.babris@ebtechnologies.lv</a></li>' . "\n";
     echo '          <li><a href="https://wa.me/37129179536">WhatsApp</a></li>' . "\n";
     echo '        </ul>' . "\n";
     echo '      </div>' . "\n";
@@ -131,5 +131,5 @@ function ebt_footer(string $base): void
     echo '      <p class="form-note" style="margin-top: 14px;"><a href="' . e($base) . 'sikdatnu-politika/">Sīkdatņu politika</a></p>' . "\n";
     echo '    </div>' . "\n";
     echo '  </dialog>' . "\n\n";
-    echo '  <script src="' . e($base) . 'js/main.js?v=20261111-5"></script>' . "\n";
+    echo '  <script src="' . e($base) . 'js/main.js?v=20261206-1"></script>' . "\n";
 }

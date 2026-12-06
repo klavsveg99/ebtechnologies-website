@@ -262,7 +262,7 @@
         setStatus(payload.message || 'Paldies! Jūsu ziņa ir nosūtīta.', false);
       } catch (error) {
         const fallback =
-          'Neizdevās nosūtīt ziņu. Lūdzu, rakstiet uz info@ebtechnologies.lv vai zvaniet +371 29 179 536.';
+          'Neizdevās nosūtīt ziņu. Lūdzu, rakstiet uz edgars.babris@ebtechnologies.lv vai zvaniet +371 29 179 536.';
         setStatus(error && error.message !== 'Failed to fetch' ? error.message : fallback, true);
       } finally {
         if (submit) {

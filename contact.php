@@ -16,7 +16,7 @@ $configPath = __DIR__ . '/../private/config.php';
 if (!is_file($configPath)) {
     error_log('EB Technologies contact form: missing config file at ' . $configPath);
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Forma šobrīd nav pieejama. Lūdzu, rakstiet uz info@ebtechnologies.lv.']);
+    echo json_encode(['success' => false, 'message' => 'Forma šobrīd nav pieejama. Lūdzu, rakstiet uz edgars.babris@ebtechnologies.lv.']);
     exit;
 }
 
@@ -24,7 +24,7 @@ $config = require $configPath;
 
 if (empty($config['enabled'])) {
     http_response_code(503);
-    echo json_encode(['success' => false, 'message' => 'Kontaktforma vēl nav pieslēgta. Lūdzu, rakstiet uz info@ebtechnologies.lv vai zvaniet +371 29 179 536.']);
+    echo json_encode(['success' => false, 'message' => 'Kontaktforma vēl nav pieslēgta. Lūdzu, rakstiet uz edgars.babris@ebtechnologies.lv vai zvaniet +371 29 179 536.']);
     exit;
 }
 
@@ -72,13 +72,13 @@ $autoload = __DIR__ . '/vendor/autoload.php';
 if (!is_file($autoload)) {
     error_log('EB Technologies contact form: PHPMailer is not installed (composer install missing).');
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Forma šobrīd nav pieejama. Lūdzu, rakstiet uz info@ebtechnologies.lv.']);
+    echo json_encode(['success' => false, 'message' => 'Forma šobrīd nav pieejama. Lūdzu, rakstiet uz edgars.babris@ebtechnologies.lv.']);
     exit;
 }
 
 require $autoload;
 
-$to = $config['contactTo'] ?? 'info@ebtechnologies.lv';
+$to = $config['contactTo'] ?? 'edgars.babris@ebtechnologies.lv';
 
 $body = "Jauns pieteikums no ebtechnologies.lv\n\n";
 $body .= "Vārds: {$name}\n";
@@ -115,5 +115,5 @@ try {
 } catch (Exception $error) {
     error_log('EB Technologies contact form error: ' . $mail->ErrorInfo);
     http_response_code(500);
-    echo json_encode(['success' => false, 'message' => 'Neizdevās nosūtīt ziņu. Lūdzu, rakstiet uz info@ebtechnologies.lv.']);
+    echo json_encode(['success' => false, 'message' => 'Neizdevās nosūtīt ziņu. Lūdzu, rakstiet uz edgars.babris@ebtechnologies.lv.']);
 }
