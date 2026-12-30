@@ -47,7 +47,7 @@ ebt_header($base, 'jaunumi');
     </div>
 
     <section class="page-head">
-      <div class="wrap">
+      <div class="wrap wrap--mid">
         <p class="eyebrow">Jaunumi</p>
         <h1><?= e(ebt_setting('news_title')) ?></h1>
         <p class="lead"><?= e(ebt_setting('news_lead')) ?></p>
@@ -70,7 +70,7 @@ ebt_header($base, 'jaunumi');
     </section>
 
     <section class="section section--inverse">
-      <div class="wrap cta">
+      <div class="wrap wrap--mid cta">
         <div>
           <p class="section-label">Aktuāli</p>
           <h2>Neesat pārliecināts, kura programma ir piemērota?</h2>

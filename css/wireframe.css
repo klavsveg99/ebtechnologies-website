@@ -23,6 +23,8 @@
   --display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
   --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
   --wrap: 1140px;
+  --wrap-mid: 960px;
+  --wrap-small: 840px;
   --gutter: 28px;
   --radius: 2px;
 }
@@ -96,6 +98,14 @@ a:hover {
   max-width: var(--wrap);
   margin: 0 auto;
   padding: 0 var(--gutter);
+}
+
+.wrap--mid {
+  max-width: var(--wrap-mid);
+}
+
+.wrap--small {
+  max-width: var(--wrap-small);
 }
 
 .visually-hidden {
@@ -1574,10 +1584,6 @@ h4 {
   max-width: 24ch;
 }
 
-.article-body {
-  max-width: 68ch;
-}
-
 .article-body > * + * {
   margin-top: 20px;
 }
@@ -1952,6 +1958,11 @@ h4 {
 @media (max-width: 720px) {
   body {
     font-size: 16px;
+  }
+
+  .wrap--mid,
+  .wrap--small {
+    max-width: var(--wrap);
   }
 
   .section {
