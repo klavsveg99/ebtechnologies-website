@@ -20,15 +20,23 @@ if (!isset($names[$page])) {
     exit;
 }
 
+$errors = [];
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     ebt_csrf_check();
     if (($_POST['action'] ?? '') === 'reset') {
-        ebt_page_reset($page);
-        ebt_redirect('/admin/page.php?p=' . rawurlencode($page) . '&reset=1');
+        if (ebt_page_reset($page)) {
+            ebt_redirect('/admin/page.php?p=' . rawurlencode($page) . '&reset=1');
+        }
+        $errors[] = 'Neizdevās atjaunot oriģinālos tekstus. ';
+        $errors[] = ebt_db_error_message();
+    } else {
+        $values = isset($_POST['text']) && is_array($_POST['text']) ? $_POST['text'] : [];
+        $result = ebt_page_save($page, $values);
+        if (!$result['errors']) {
+            ebt_redirect('/admin/page.php?p=' . rawurlencode($page) . '&saved=' . (int) $result['saved']);
+        }
+        $errors = $result['errors'];
     }
-    $values = isset($_POST['text']) && is_array($_POST['text']) ? $_POST['text'] : [];
-    $saved = ebt_page_save($page, $values);
-    ebt_redirect('/admin/page.php?p=' . rawurlencode($page) . '&saved=' . $saved);
 }
 
 $fields = ebt_page_fields($page);
@@ -44,6 +52,13 @@ foreach ($fields as $field) {
 }
 
 ebt_admin_head($names[$page], 'pages');
+if ($errors) {
+    echo '    <div class="flash flash--error"><strong>Lūdzu, izlabojiet:</strong><ul>';
+    foreach ($errors as $error) {
+        echo '<li>' . e($error) . '</li>';
+    }
+    echo '</ul></div>' . "\n";
+}
 if (isset($_GET['saved'])) {
     echo '    <p class="flash">Izmaiņas saglabātas.</p>' . "\n";
 }
@@ -55,8 +70,14 @@ if (isset($_GET['reset'])) {
     <div class="toolbar">
       <a class="hint" href="/admin/pages.php">← Visas lapas</a>
       <a class="hint" href="<?= e($urls[$page]) ?>" target="_blank" rel="noopener">Skatīt lapu</a>
-      <span class="hint"><?= count($fields) ?> teksta lauki, <?= $changedCount ?> mainīti</span>
+      <span class="hint"><?= count($fields) ?> lauki, <?= $changedCount ?> mainīti</span>
     </div>
+
+<?php if ($page === 'shared'): ?>
+    <p class="lead">Galvene, kājene un sīkdatņu paziņojums visām lapām, tostarp jaunumu lapām un rakstiem.</p>
+<?php else: ?>
+    <p class="lead">Šīs lapas galvenais saturs: virsraksti, teksti, pogu nosaukumi un saišu adreses.</p>
+<?php endif; ?>
 
     <form method="post" action="/admin/page.php?p=<?= e(rawurlencode($page)) ?>">
       <?= ebt_csrf_field() ?>
@@ -67,11 +88,16 @@ if (isset($_GET['reset'])) {
         <summary><?= e($groupName) ?> <span class="group-count"><?= count($groupFields) ?></span></summary>
 <?php foreach ($groupFields as $field): ?>
         <label class="field">
+<?php if ($field['kind'] === 'href'): ?>
+          <span class="field-label"><span class="tag">saite</span> <?= e(mb_substr($field['context'], 0, 90)) ?><?= mb_strlen($field['context']) > 90 ? '…' : '' ?><?php if ($field['changed']): ?> <span class="tag">mainīts</span><?php endif; ?></span>
+          <input type="text" name="text[<?= e($field['key']) ?>]" value="<?= e($field['text']) ?>" inputmode="url">
+<?php else: ?>
           <span class="field-label"><span class="tag"><?= e($field['tag']) ?></span> <?= e(mb_substr($field['original'], 0, 70)) ?><?= mb_strlen($field['original']) > 70 ? '…' : '' ?><?php if ($field['changed']): ?> <span class="tag">mainīts</span><?php endif; ?></span>
 <?php if ($field['multiline']): ?>
           <textarea name="text[<?= e($field['key']) ?>]" rows="<?= mb_strlen($field['text']) > 260 ? 5 : 3 ?>"><?= e($field['text']) ?></textarea>
 <?php else: ?>
           <input type="text" name="text[<?= e($field['key']) ?>]" value="<?= e($field['text']) ?>">
+<?php endif; ?>
 <?php endif; ?>
         </label>
 <?php endforeach; ?>
@@ -80,7 +106,7 @@ if (isset($_GET['reset'])) {
 
       <div class="toolbar" style="margin-top: 32px;">
         <button class="button button--solid" type="submit">Saglabāt izmaiņas</button>
-        <span class="hint">Tukšs lauks nozīmē, ka attiecīgā vieta lapā paliks tukša.</span>
+        <span class="hint">Tukšs teksta lauks nozīmē, ka attiecīgā vieta lapā paliks tukša. Saitei jābūt pilnai adresei (https://...), e-pastam (mailto:...), tālrunim (tel:...) vai vietnes ceļam (/pakalpojumi/).</span>
       </div>
     </form>
 
@@ -88,7 +114,7 @@ if (isset($_GET['reset'])) {
       <?= ebt_csrf_field() ?>
       <input type="hidden" name="action" value="reset">
       <button class="button button--danger" type="submit">Atjaunot oriģinālos tekstus</button>
-      <p class="hint" style="margin-top: 8px;">Visas šīs lapas izmaiņas tiks dzēstas un atgriezīsies sākotnējie teksti.</p>
+      <p class="hint" style="margin-top: 8px;"><?= $page === 'shared' ? 'Visas kopīgo elementu izmaiņas tiks dzēstas un atgriezīsies sākotnējie teksti visās lapās.' : 'Visas šīs lapas izmaiņas tiks dzēstas un atgriezīsies sākotnējie teksti.' ?></p>
     </form>
 
 <?php

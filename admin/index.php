@@ -14,7 +14,7 @@ $posts = ebt_posts_sorted();
 $recent = array_slice($posts, 0, 5);
 ?>
 
-    <p class="lead">Šeit rediģējat vietnes tekstus un jaunumu rakstus. Lapu struktūra un sadaļas ir fiksētas - mainīt var tikai tekstu.</p>
+    <p class="lead">Šeit rediģējat lapu virsrakstus, tekstus, pogas un saites, kopīgos elementus un jaunumu rakstus.</p>
 
     <div class="grid-2">
       <div class="panel">

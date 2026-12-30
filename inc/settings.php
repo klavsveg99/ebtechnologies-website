@@ -18,9 +18,26 @@ function ebt_settings_defaults(): array
 
 function ebt_settings(): array
 {
-    $stored = ebt_json_read(EBT_DATA . '/settings.json');
-    if (!is_array($stored)) {
-        $stored = [];
+    $stored = [];
+    $loaded = false;
+    $pdo = ebt_db();
+    if ($pdo !== null) {
+        try {
+            $prefix = ebt_db_prefix();
+            $rows = $pdo->query("SELECT setting_key, value_text FROM {$prefix}settings")->fetchAll();
+            foreach ($rows as $row) {
+                $stored[(string) $row['setting_key']] = (string) $row['value_text'];
+            }
+            $loaded = true;
+        } catch (Throwable $error) {
+            error_log('EB Technologies settings read error: ' . $error->getMessage());
+        }
+    }
+    if (!$loaded) {
+        $legacy = ebt_json_read(EBT_DATA . '/settings.json');
+        if (is_array($legacy)) {
+            $stored = $legacy;
+        }
     }
     return array_merge(ebt_settings_defaults(), $stored);
 }
@@ -33,12 +50,33 @@ function ebt_setting(string $key): string
 
 function ebt_settings_save(array $values): bool
 {
-    $current = ebt_json_read(EBT_DATA . '/settings.json');
-    $current = is_array($current) ? $current : [];
-    foreach (ebt_settings_defaults() as $key => $default) {
-        if (array_key_exists($key, $values)) {
-            $current[$key] = (string) $values[$key];
-        }
+    $pdo = ebt_db();
+    if ($pdo === null) {
+        return false;
     }
-    return ebt_json_write(EBT_DATA . '/settings.json', $current);
+    $defaults = ebt_settings_defaults();
+    try {
+        $prefix = ebt_db_prefix();
+        $pdo->beginTransaction();
+        $delete = $pdo->prepare("DELETE FROM {$prefix}settings WHERE setting_key = ?");
+        $insert = $pdo->prepare("INSERT INTO {$prefix}settings (setting_key, value_text) VALUES (?, ?)");
+        foreach ($defaults as $key => $default) {
+            if (!array_key_exists($key, $values)) {
+                continue;
+            }
+            $value = (string) $values[$key];
+            $delete->execute([$key]);
+            if ($value !== $default) {
+                $insert->execute([$key, $value]);
+            }
+        }
+        $pdo->commit();
+        return true;
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('EB Technologies settings save error: ' . $error->getMessage());
+        return false;
+    }
 }

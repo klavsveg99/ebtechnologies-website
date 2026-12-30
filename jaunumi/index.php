@@ -5,6 +5,7 @@ require dirname(__DIR__) . '/inc/bootstrap.php';
 require EBT_ROOT . '/inc/posts.php';
 require EBT_ROOT . '/inc/settings.php';
 require EBT_ROOT . '/inc/layout.php';
+require EBT_ROOT . '/inc/pages.php';
 
 $perPage = 6;
 $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
@@ -29,6 +30,7 @@ if (isset($_GET['ajax'])) {
     exit;
 }
 
+ob_start();
 ebt_head(
     'Jaunumi',
     'Atbalsta programmu jaunumi un skaidrojumi uzņēmējiem no EB Technologies.',
@@ -72,7 +74,7 @@ ebt_header($base, 'jaunumi');
       <div class="wrap cta">
         <div>
           <p class="section-label">Aktuāli</p>
-          <h2>Neesat pārliecināts, kura programma ir aktuāla?</h2>
+          <h2>Neesat pārliecināts, kura programma ir piemērota?</h2>
           <p>Pastāstiet par savu projektu, un mēs pārbaudīsim pieejamās iespējas.</p>
         </div>
         <div class="actions">
@@ -87,3 +89,5 @@ ebt_footer($base);
 echo '  <script src="' . e($base) . 'js/blog.js?v=20261119-2"></script>' . "\n";
 echo '</body>' . "\n";
 echo '</html>' . "\n";
+$output = (string) ob_get_clean();
+echo ebt_apply_shared_overrides_to_html($output);

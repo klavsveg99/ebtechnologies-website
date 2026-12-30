@@ -23,14 +23,19 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     foreach ($labels as $key => $label) {
         $values[$key] = ebt_post_string($key);
     }
-    ebt_settings_save($values);
-    ebt_redirect('/admin/settings.php?saved=1');
+    if (ebt_settings_save($values)) {
+        ebt_redirect('/admin/settings.php?saved=1');
+    }
+    $saveError = 'Neizdevās saglabāt iestatījumus. ' . ebt_db_error_message();
 }
 
 $settings = ebt_settings();
 
 ebt_admin_head('Jaunumu lapa', 'settings');
 ebt_flash();
+if (!empty($saveError)) {
+    echo '    <p class="flash flash--error">' . e($saveError) . '</p>' . "\n";
+}
 ?>
 
     <p class="lead">Teksti, kas parādās jaunumu sarakstā un katra raksta beigās. Rakstu saturs tiek labots sadaļā Jaunumi.</p>

@@ -1,9 +1,9 @@
 <?php
 declare(strict_types=1);
 
-/* Blog posts live in private/data/posts.json. Until the admin saves for the
-   first time the seed in inc/posts-seed.php is used, so a fresh deploy already
-   renders the full archive. */
+/* Blog posts live in the database table <prefix>posts. The seed files in
+   inc/posts-seed/ are used for the first setup and as a fallback if the
+   database is unavailable. */
 
 function ebt_seed_posts(): array
 {
@@ -14,26 +14,146 @@ function ebt_seed_posts(): array
     return $seed;
 }
 
-function ebt_posts_file(): string
+function ebt_post_from_row(array $row): array
 {
-    return EBT_DATA . '/posts.json';
+    $keywords = json_decode((string) ($row['keywords_json'] ?? '[]'), true);
+    if (!is_array($keywords)) {
+        $keywords = array_filter(array_map('trim', explode(',', (string) ($row['keywords_json'] ?? ''))));
+    }
+    return [
+        'slug' => (string) $row['slug'],
+        'title' => (string) $row['title'],
+        'date' => (string) $row['post_date'],
+        'category' => (string) ($row['category'] ?? ''),
+        'excerpt' => (string) ($row['excerpt'] ?? ''),
+        'keywords' => array_values($keywords),
+        'body' => (string) ($row['body'] ?? ''),
+    ];
 }
 
 function ebt_posts_all(): array
 {
-    $stored = ebt_json_read(ebt_posts_file());
-    if ($stored === null || !isset($stored['posts']) || !is_array($stored['posts'])) {
+    $pdo = ebt_db();
+    if ($pdo === null) {
         return ebt_seed_posts();
     }
-    return array_values($stored['posts']);
+    try {
+        $prefix = ebt_db_prefix();
+        $rows = $pdo->query("SELECT slug, title, post_date, category, excerpt, keywords_json, body
+            FROM {$prefix}posts ORDER BY post_date DESC, id DESC")->fetchAll();
+        $posts = [];
+        foreach ($rows as $row) {
+            $posts[] = ebt_post_from_row($row);
+        }
+        return $posts;
+    } catch (Throwable $error) {
+        error_log('EB Technologies posts read error: ' . $error->getMessage());
+        return ebt_seed_posts();
+    }
 }
 
+/* Replace the whole archive (used by the JSON migration tool). */
 function ebt_posts_save(array $posts): bool
 {
-    usort($posts, static function (array $a, array $b): int {
-        return strcmp($b['date'], $a['date']);
-    });
-    return ebt_json_write(ebt_posts_file(), ['posts' => array_values($posts)]);
+    $pdo = ebt_db();
+    if ($pdo === null) {
+        return false;
+    }
+    try {
+        $prefix = ebt_db_prefix();
+        $pdo->beginTransaction();
+        $pdo->exec("DELETE FROM {$prefix}posts");
+        $stmt = $pdo->prepare("INSERT INTO {$prefix}posts (slug, title, post_date, category, excerpt, keywords_json, body)
+            VALUES (?, ?, ?, ?, ?, ?, ?)");
+        foreach ($posts as $post) {
+            $keywords = isset($post['keywords']) && is_array($post['keywords']) ? array_values($post['keywords']) : [];
+            $stmt->execute([
+                (string) ($post['slug'] ?? ''),
+                (string) ($post['title'] ?? ''),
+                (string) ($post['date'] ?? ''),
+                (string) ($post['category'] ?? ''),
+                (string) ($post['excerpt'] ?? ''),
+                json_encode($keywords, JSON_UNESCAPED_UNICODE),
+                (string) ($post['body'] ?? ''),
+            ]);
+        }
+        $flag = $pdo->prepare("INSERT INTO {$prefix}settings (setting_key, value_text) VALUES ('posts_seeded', '1')");
+        try {
+            $flag->execute();
+        } catch (Throwable $ignored) {
+            // already seeded
+        }
+        $pdo->commit();
+        return true;
+    } catch (Throwable $error) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        error_log('EB Technologies posts save error: ' . $error->getMessage());
+        return false;
+    }
+}
+
+function ebt_post_save(array $post, ?string $originalSlug = null): bool
+{
+    $pdo = ebt_db();
+    if ($pdo === null) {
+        return false;
+    }
+    try {
+        $prefix = ebt_db_prefix();
+        $keywords = isset($post['keywords']) && is_array($post['keywords']) ? array_values($post['keywords']) : [];
+        $keywordsJson = json_encode($keywords, JSON_UNESCAPED_UNICODE);
+        if ($originalSlug !== null) {
+            $stmt = $pdo->prepare("UPDATE {$prefix}posts
+                SET slug = ?, title = ?, post_date = ?, category = ?, excerpt = ?, keywords_json = ?, body = ?, updated_at = CURRENT_TIMESTAMP
+                WHERE slug = ?");
+            $stmt->execute([
+                (string) $post['slug'],
+                (string) $post['title'],
+                (string) $post['date'],
+                (string) ($post['category'] ?? ''),
+                (string) ($post['excerpt'] ?? ''),
+                $keywordsJson,
+                (string) ($post['body'] ?? ''),
+                $originalSlug,
+            ]);
+        } else {
+            $stmt = $pdo->prepare("INSERT INTO {$prefix}posts
+                (slug, title, post_date, category, excerpt, keywords_json, body, created_at, updated_at)
+                VALUES (?, ?, ?, ?, ?, ?, ?, CURRENT_TIMESTAMP, CURRENT_TIMESTAMP)");
+            $stmt->execute([
+                (string) $post['slug'],
+                (string) $post['title'],
+                (string) $post['date'],
+                (string) ($post['category'] ?? ''),
+                (string) ($post['excerpt'] ?? ''),
+                $keywordsJson,
+                (string) ($post['body'] ?? ''),
+            ]);
+        }
+        return true;
+    } catch (Throwable $error) {
+        error_log('EB Technologies post save error: ' . $error->getMessage());
+        return false;
+    }
+}
+
+function ebt_post_delete(string $slug): bool
+{
+    $pdo = ebt_db();
+    if ($pdo === null) {
+        return false;
+    }
+    try {
+        $prefix = ebt_db_prefix();
+        $stmt = $pdo->prepare("DELETE FROM {$prefix}posts WHERE slug = ?");
+        $stmt->execute([$slug]);
+        return true;
+    } catch (Throwable $error) {
+        error_log('EB Technologies post delete error: ' . $error->getMessage());
+        return false;
+    }
 }
 
 function ebt_posts_sorted(): array

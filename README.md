@@ -1,50 +1,56 @@
 # EB Technologies website
 
-Static marketing pages plus a small PHP layer for the blog and a content admin.
-Hosted on Hostinger; pushing to `master` deploys to the site root.
+Static marketing pages served through PHP, plus a PHP admin backed by a small database layer for editable content, settings and blog posts. Hosted on Hostinger; pushing to `master` deploys to the preview site root.
 
 ## Structure
 
-- `inc/templates/*.html` - page markup, served by the matching `index.php` through
-  `inc/pages.php` so client text edits can live outside the repo.
-- `jaunumi/index.php` - blog archive with numbered pagination (AJAX-enhanced).
-- `jaunumi/post.php` - single post renderer, reached through `/jaunumi/<slug>/` (see `.htaccess`).
-- `inc/` - shared includes: layout, post store, page editor, settings, auth.
+- `inc/templates/*.html` - page markup served by the matching `index.php` through `inc/pages.php`.
+- `inc/pages.php` - DOM text/link overrides for each page and shared chrome (header, footer, cookie notice).
+- `inc/db.php` - PDO connection and automatic table creation/seeding.
+- `inc/posts.php` - blog posts, archive pagination, single post renderer.
+- `inc/settings.php` - blog page copy and closing CTA settings.
+- `inc/layout.php` - shared header/footer layout for the PHP blog pages.
+- `jaunumi/index.php`, `jaunumi/post.php` - blog archive and post renderer, reached through `/jaunumi/<slug>/` (see `.htaccess`).
 - `admin/` - content admin at `/admin/`.
-- `private/` (outside the webroot, not in git) - `config.php`, `data/posts.json`,
-  `data/settings.json`, `data/pages.json` (page text overrides), `admin.json`
-  (password hash). Deploys re-clone the repo, so nothing the client edits may live
-  in the checkout.
+- `private/` (outside the webroot, not in git) - `config.php`, optional legacy `data/*.json`, and `admin.json` (password hash).
 
-## Blog posts
+## Database
 
-Posts live in `private/data/posts.json`. Until the admin saves for the first time the
-archive is read from `inc/posts-seed/`, so a fresh deploy already renders everything.
-Post URLs are handled by the rewrite rule in `.htaccess`; no files are created per post.
+Content, settings and posts live in three tables: `<prefix>content`, `<prefix>settings` and `<prefix>posts`. By default the site uses SQLite at `private/data/site.sqlite`, so the preview and local development work without setup. For a MySQL database, add a `db` block to `private/config.php`:
 
-Body text supports blank-line paragraphs, `## ` subheadings and `- ` list items.
+```php
+'db' => [
+    'driver' => 'mysql',
+    'host' => 'localhost',
+    'name' => 'u976787655_ebtech',
+    'user' => 'u976787655_ebtech',
+    'pass' => '...',
+    'prefix' => 'ebt_',
+],
+```
+
+The prefix should start with `ebt_` so the site's tables are easy to identify and coexist with old WordPress tables in the same database. Tables are created automatically on first connection; run the setup tool explicitly if preferred:
+
+```
+php tools/setup-db.php
+php tools/setup-db.php --import-json   # import legacy private/data/*.json
+```
+
+The initial blog archive is seeded from `inc/posts-seed/` once, when the `posts` table is first created. Existing posts edited in the admin live in the database from then on.
 
 ## Admin
 
-1. Set the password on the server:
+1. Set or reset the password on the server:
 
    ```
    php tools/set-admin-password.php
    ```
 
-   A random password is written to `private/admin-password.txt` (0600). Pass a value
-   instead to choose one: `php tools/set-admin-password.php 'my-long-password'`.
-   The password can also be changed later in the admin under "Parole".
+   A random password is written to `private/admin-password.txt` (0600). Pass a value instead to choose one: `php tools/set-admin-password.php 'my-long-password'`.
 
-2. Sign in at `/admin/`. Sections: pages (text only, structure is fixed), posts,
-   blog page copy, password.
+2. Sign in at `/admin/`.
 
-The page editor exposes each visible text node of a page's `<main>` as a field. Edits
-are stored in `private/data/pages.json` keyed by a hash of the original text, so they
-survive deploys and are re-applied at request time. A changed template line simply
-drops its old override. Header, footer and cookie notice are shared chrome and are not
-editable per page; elements with the `no-edit` class (charts and other structural
-graphics) are skipped as well.
+The page editor exposes every text node and every `href` in a page's `<main>` (headings, paragraphs, button labels and link targets), grouped by section. The "Kopīgie elementi" page edits the header, footer and cookie notice once for all pages, including the blog layout. Link targets must be `http://`, `https://`, `mailto:`, `tel:` or a relative site path. Blog posts, blog page copy and password are managed from their own sections. Edits are stored in the database, not in the git checkout, so deploys preserve them.
 
 ## Local preview
 
@@ -52,5 +58,4 @@ graphics) are skipped as well.
 php -S 127.0.0.1:8099 -t .
 ```
 
-`php -S` ignores `.htaccess`, so `/jaunumi/<slug>/` needs a router that maps the path
-to `jaunumi/post.php?slug=...` when previewing locally.
+`php -S` ignores `.htaccess`, so `/jaunumi/<slug>/` needs a router that maps the path to `jaunumi/post.php?slug=...` when previewing locally. To test the admin login locally, set a local password with `php tools/set-admin-password.php`; `private/` outside the checkout is shared by local preview.

@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 function ebt_head(string $title, string $description, string $base, string $canonical, string $type = 'website', string $keywords = ''): void
 {
-    $css = $base . 'css/wireframe.css?v=20261206-2';
+    $css = $base . 'css/wireframe.css?v=20261231-1';
     echo '<!DOCTYPE html>' . "\n";
     echo '<html lang="lv">' . "\n";
     echo '<head>' . "\n";
@@ -32,22 +32,22 @@ function ebt_head(string $title, string $description, string $base, string $cano
 function ebt_header(string $base, string $current = ''): void
 {
     $nav = [
-        'pakalpojumi' => ['Pakalpojumi', $base . 'pakalpojumi/'],
-        'par-mums' => ['Par mums', $base . 'par-mums/'],
-        'jaunumi' => ['Jaunumi', $base . 'jaunumi/'],
+        'pakalpojumi' => ['Pakalpojumi', '/pakalpojumi/'],
+        'par-mums' => ['Par mums', '/par-mums/'],
+        'jaunumi' => ['Jaunumi', '/jaunumi/'],
     ];
     echo '<body>' . "\n";
     echo '  <a class="skip-link" href="#content">Pāriet uz saturu</a>' . "\n\n";
     echo '  <header class="site-header">' . "\n";
     echo '    <div class="wrap header-inner">' . "\n";
-    echo '      <a class="brand" href="' . e($base) . '">EB Technologies</a>' . "\n";
+    echo '      <a class="brand" href="/">EB Technologies</a>' . "\n";
     echo '      <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Izvēlne</button>' . "\n";
     echo '      <nav class="site-nav" id="site-nav" aria-label="Galvenā navigācija">' . "\n";
     foreach ($nav as $key => $item) {
         $currentAttr = $key === $current ? ' aria-current="page"' : '';
         echo '        <a href="' . e($item[1]) . '"' . $currentAttr . '>' . e($item[0]) . '</a>' . "\n";
     }
-    echo '        <a class="button button--solid" href="' . e($base) . 'kontakti/#pieteikums">Kontakti</a>' . "\n";
+    echo '        <a class="button button--solid" href="/kontakti/#pieteikums">Kontakti</a>' . "\n";
     echo '      </nav>' . "\n";
     echo '      <a class="header-phone" href="tel:+37129179536">' . EBT_PHONE . '</a>' . "\n";
     echo '    </div>' . "\n";
@@ -62,20 +62,21 @@ function ebt_footer(string $base): void
     echo '    <div class="wrap footer-grid">' . "\n";
     echo '      <div class="footer-brand">' . "\n";
     echo '        <p class="brand">EB Technologies</p>' . "\n";
-    echo '        <p>Valsts atbalsta piesaiste, projektu vadība un inovāciju attīstība kopš 2020. gada.</p>' . "\n";
+    echo '        <p>ES fondu un valsts atbalsta piesaiste, projektu vadība un inovāciju attīstība kopš 2020. gada.</p>' . "\n";
+    echo '        <p><a href="https://x.com/EdgarsBabris" target="_blank" rel="noopener">X: @EdgarsBabris</a></p>' . "\n";
     echo '      </div>' . "\n";
     echo '      <div>' . "\n";
     echo '        <h2 class="footer-heading">Pakalpojumi</h2>' . "\n";
     echo '        <ul class="footer-list">' . "\n";
-    echo '          <li><a href="' . e($base) . 'pakalpojumi/#atbalsts">Atbalsta piesaiste</a></li>' . "\n";
+    echo '          <li><a href="/pakalpojumi/#atbalsts">Atbalsta piesaiste</a></li>' . "\n";
     echo '        </ul>' . "\n";
     echo '      </div>' . "\n";
     echo '      <div>' . "\n";
     echo '        <h2 class="footer-heading">Uzņēmums</h2>' . "\n";
     echo '        <ul class="footer-list">' . "\n";
-    echo '          <li><a href="' . e($base) . 'par-mums/">Par mums</a></li>' . "\n";
-    echo '          <li><a href="' . e($base) . 'jaunumi/">Jaunumi</a></li>' . "\n";
-    echo '          <li><a href="' . e($base) . 'kontakti/">Kontakti</a></li>' . "\n";
+    echo '          <li><a href="/par-mums/">Par mums</a></li>' . "\n";
+    echo '          <li><a href="/jaunumi/">Jaunumi</a></li>' . "\n";
+    echo '          <li><a href="/kontakti/">Kontakti</a></li>' . "\n";
     echo '        </ul>' . "\n";
     echo '      </div>' . "\n";
     echo '      <div>' . "\n";
@@ -84,14 +85,15 @@ function ebt_footer(string $base): void
     echo '          <li><a href="tel:+37129179536">' . EBT_PHONE . '</a></li>' . "\n";
     echo '          <li><a href="mailto:edgars.babris@ebtechnologies.lv">edgars.babris@ebtechnologies.lv</a></li>' . "\n";
     echo '          <li><a href="https://wa.me/37129179536">WhatsApp</a></li>' . "\n";
+    echo '          <li><a href="https://x.com/EdgarsBabris" target="_blank" rel="noopener">X (@EdgarsBabris)</a></li>' . "\n";
     echo '        </ul>' . "\n";
     echo '      </div>' . "\n";
     echo '    </div>' . "\n";
     echo '    <div class="wrap footer-legal">' . "\n";
     echo '      <p>© 2026 EB Technologies · Reģ. nr. LV40203255838</p>' . "\n";
     echo '      <p>' . "\n";
-    echo '        <a href="' . e($base) . 'privatuma-politika/">Privātuma politika</a> ·' . "\n";
-    echo '        <a href="' . e($base) . 'sikdatnu-politika/">Sīkdatņu politika</a> ·' . "\n";
+    echo '        <a href="/privatuma-politika/">Privātuma politika</a> ·' . "\n";
+    echo '        <a href="/sikdatnu-politika/">Sīkdatņu politika</a> ·' . "\n";
     echo '        <button class="link-button" id="cookie-settings-footer" type="button">Sīkdatņu iestatījumi</button>' . "\n";
     echo '      </p>' . "\n";
     echo '    </div>' . "\n";
@@ -99,7 +101,7 @@ function ebt_footer(string $base): void
     echo '  <section class="cookie-banner" id="cookie-banner" aria-label="Sīkdatņu izvēle" hidden>' . "\n";
     echo '    <div class="cookie-inner">' . "\n";
     echo '      <h2>Sīkdatņu izvēle</h2>' . "\n";
-    echo '      <p>Nepieciešamās sīkdatnes nodrošina vietnes darbību. Ar jūsu atļauju varam izmantot arī analītikas un mārketinga sīkdatnes. <a href="' . e($base) . 'sikdatnu-politika/">Sīkdatņu politika</a>.</p>' . "\n";
+    echo '      <p>Nepieciešamās sīkdatnes nodrošina vietnes darbību. Ar jūsu atļauju varam izmantot arī analītikas un mārketinga sīkdatnes. <a href="/sikdatnu-politika/">Sīkdatņu politika</a>.</p>' . "\n";
     echo '      <div class="cookie-actions">' . "\n";
     echo '        <button class="button button--solid" id="cookie-accept" type="button">Atļaut visas</button>' . "\n";
     echo '        <button class="button" id="cookie-necessary" type="button">Tikai nepieciešamās</button>' . "\n";
@@ -128,7 +130,7 @@ function ebt_footer(string $base): void
     echo '        <button class="button button--solid" id="cookie-save" type="button">Saglabāt izvēli</button>' . "\n";
     echo '        <button class="button" id="cookie-accept-dialog" type="button">Atļaut visas</button>' . "\n";
     echo '      </div>' . "\n";
-    echo '      <p class="form-note" style="margin-top: 14px;"><a href="' . e($base) . 'sikdatnu-politika/">Sīkdatņu politika</a></p>' . "\n";
+    echo '      <p class="form-note" style="margin-top: 14px;"><a href="/sikdatnu-politika/">Sīkdatņu politika</a></p>' . "\n";
     echo '    </div>' . "\n";
     echo '  </dialog>' . "\n\n";
     echo '  <script src="' . e($base) . 'js/main.js?v=20261206-1"></script>' . "\n";

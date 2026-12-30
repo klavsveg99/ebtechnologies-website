@@ -7,6 +7,7 @@ require dirname(__DIR__) . '/inc/bootstrap.php';
 require EBT_ROOT . '/inc/posts.php';
 require EBT_ROOT . '/inc/settings.php';
 require EBT_ROOT . '/inc/layout.php';
+require EBT_ROOT . '/inc/pages.php';
 
 $postSlug = isset($_GET['slug']) && is_string($_GET['slug']) ? $_GET['slug'] : '';
 
@@ -21,6 +22,7 @@ $base = '../../';
 
 if ($post === null) {
     http_response_code(404);
+    ob_start();
     ebt_head('Lapa nav atrasta', 'Raksts nav atrasts.', $base, '/jaunumi/');
     ebt_header($base, 'jaunumi');
     echo '    <section class="page-head">' . "\n";
@@ -33,6 +35,8 @@ if ($post === null) {
     echo '    </section>' . "\n";
     ebt_footer($base);
     echo '</body>' . "\n</html>\n";
+    $output = (string) ob_get_clean();
+    echo ebt_apply_shared_overrides_to_html($output);
     exit;
 }
 
@@ -42,6 +46,7 @@ $previous = $neighbours[0];
 $next = $neighbours[1];
 $canonical = '/jaunumi/' . $post['slug'] . '/';
 
+ob_start();
 ebt_head($post['title'], $post['excerpt'], $base, $canonical, 'article', implode(', ', $keywords));
 ebt_header($base, 'jaunumi');
 ?>
@@ -122,3 +127,5 @@ ebt_header($base, 'jaunumi');
 <?php
 ebt_footer($base);
 echo '</body>' . "\n</html>\n";
+$output = (string) ob_get_clean();
+echo ebt_apply_shared_overrides_to_html($output);

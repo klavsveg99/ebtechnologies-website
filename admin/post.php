@@ -84,24 +84,10 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
     }
 
     if (!$errors) {
-        $posts = ebt_posts_all();
-        $updated = [];
-        $replaced = false;
-        foreach ($posts as $item) {
-            if ($existing !== null && $item['slug'] === $existing['slug']) {
-                $updated[] = $post;
-                $replaced = true;
-            } else {
-                $updated[] = $item;
-            }
-        }
-        if (!$replaced) {
-            $updated[] = $post;
-        }
-        if (ebt_posts_save($updated)) {
+        if (ebt_post_save($post, $existing !== null ? $existing['slug'] : null)) {
             ebt_redirect('/admin/post.php?slug=' . rawurlencode($post['slug']) . ($existing === null ? '&created=1' : '&saved=1'));
         }
-        $errors[] = 'Neizdevās saglabāt failu. Pārbaudiet, vai serverim ir rakstīšanas tiesības.';
+        $errors[] = 'Neizdevās saglabāt rakstu datubāzē. ' . ebt_db_error_message();
     }
 }
 

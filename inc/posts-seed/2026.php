@@ -75,7 +75,7 @@ TXT
         'title' => 'Produktu attīstība 2026: sertifikācija un tirgus ieviešana',
         'date' => '2026-07-08',
         'category' => 'Inovācijas',
-        'excerpt' => 'Atbalsta programmas arvien biežāk sedz ne tikai izstrādi, bet arī sertifikāciju un pirmo tirgus ieviešanu - posmus, kuros inovatīvs produkts bieži apstājas.',
+        'excerpt' => 'Atbalsta programmas arvien biežāk sedz ne tikai izstrādi, bet arī sertifikāciju un pirmo ieviešanu tirgū - posmus, kuros inovatīvs produkts bieži apstājas.',
         'keywords' => ['produktu attīstība', 'sertifikācija', 'tirgus ieviešana', 'inovācijas', '2026'],
         'body' => <<<'TXT'
 Inovatīva produkta ceļš no idejas līdz pārdošanai parasti ir garāks, nekā uzņēmumi sākotnēji plāno. Izstrāde ir tikai pirmais posms; pēc tās seko testēšana, sertifikācija, ražošanas sagatavošana un pirmie klienti.
@@ -105,7 +105,7 @@ TXT
         'title' => 'Digitālās prasmes un automatizācija MVU: atbalsta iespējas',
         'date' => '2026-10-21',
         'category' => 'Digitālā transformācija',
-        'excerpt' => 'Automatizācija nav tikai lielo uzņēmumu jautājums. Maziem un vidējiem uzņēmumiem pieejami atbalsti gan prasmju apguvei, gan procesu digitalizācijai.',
+        'excerpt' => 'Automatizācija nav tikai lielo uzņēmumu jautājums. Maziem un vidējiem uzņēmumiem pieejams dažāda veida atbalsts gan prasmju apguvei, gan procesu digitalizācijai.',
         'keywords' => ['digitālās prasmes', 'automatizācija', 'MVU', 'apmācības', 'produktivitāte'],
         'body' => <<<'TXT'
 Automatizācija un digitālās prasmes maziem un vidējiem uzņēmumiem vairs nav tikai lielo ražotāju jautājums. Daudzi ikdienas procesi - piedāvājumu sagatavošana, pasūtījumu apstrāde, atskaites, dokumentu aprite - joprojām prasa manuālu darbu, kas kavē izaugsmi.

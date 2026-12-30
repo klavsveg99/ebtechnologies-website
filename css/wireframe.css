@@ -1637,6 +1637,14 @@ h4 {
   font-size: 14px;
 }
 
+.footer-brand a {
+  color: rgb(247 245 240 / 0.85);
+}
+
+.footer-brand a:hover {
+  color: var(--on-dark);
+}
+
 .footer-heading {
   margin-bottom: 14px;
   color: rgb(247 245 240 / 0.45);

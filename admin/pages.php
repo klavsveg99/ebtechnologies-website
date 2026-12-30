@@ -12,7 +12,7 @@ ebt_admin_head('Lapas', 'pages');
 $urls = ebt_page_urls();
 ?>
 
-    <p class="lead">Katra lapa tiek rediģēta atsevišķi. Sadaļas un izkārtojums ir fiksēti, mainīt var tekstu.</p>
+    <p class="lead">Katra lapa tiek rediģēta atsevišķi. Sadaļas un izkārtojums ir fiksēti, mainīt var virsrakstus, tekstus, pogu nosaukumus un saišu adreses. Kopīgie elementi (galvene, kājene, sīkdatnes) mainās visās lapās uzreiz.</p>
 
     <table class="table">
       <thead>

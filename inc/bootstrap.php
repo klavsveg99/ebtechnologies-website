@@ -68,3 +68,5 @@ function ebt_post_string(string $name): string
     $value = $_POST[$name] ?? '';
     return is_string($value) ? trim($value) : '';
 }
+
+require_once EBT_ROOT . '/inc/db.php';

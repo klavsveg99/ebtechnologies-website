@@ -11,24 +11,19 @@ ebt_require_login();
 if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST' && ($_POST['action'] ?? '') === 'delete') {
     ebt_csrf_check();
     $slug = ebt_post_string('slug');
-    $posts = ebt_posts_all();
-    $kept = [];
-    foreach ($posts as $post) {
-        if ($post['slug'] !== $slug) {
-            $kept[] = $post;
-        }
-    }
-    if (count($kept) !== count($posts)) {
-        ebt_posts_save($kept);
+    if ($slug !== '' && ebt_post_delete($slug)) {
         ebt_redirect('/admin/posts.php?deleted=1');
     }
-    ebt_redirect('/admin/posts.php');
+    ebt_redirect('/admin/posts.php?delete_error=1');
 }
 
 $posts = ebt_posts_sorted();
 
 ebt_admin_head('Jaunumi', 'posts');
 ebt_flash();
+if (isset($_GET['delete_error'])) {
+    echo '    <p class="flash flash--error">Rakstu neizdevās dzēst. ' . e(ebt_db_error_message()) . '</p>' . "\n";
+}
 ?>
 
     <div class="toolbar">
