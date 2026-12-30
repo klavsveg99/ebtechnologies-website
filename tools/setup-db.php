@@ -16,9 +16,9 @@ if (PHP_SAPI !== 'cli') {
 }
 
 require dirname(__DIR__) . '/inc/bootstrap.php';
-require EBT_ROOT . '/inc/pages.php';
-require EBT_ROOT . '/inc/posts.php';
-require EBT_ROOT . '/inc/settings.php';
+require_once EBT_ROOT . '/inc/pages.php';
+require_once EBT_ROOT . '/inc/posts.php';
+require_once EBT_ROOT . '/inc/settings.php';
 
 $importJson = in_array('--import-json', $argv ?? [], true);
 
