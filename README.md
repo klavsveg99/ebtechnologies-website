@@ -50,7 +50,7 @@ The initial blog archive is seeded from `inc/posts-seed/` once, when the `posts`
 
 2. Sign in at `/admin/`.
 
-The page editor exposes every text node and every `href` in a page's `<main>` (headings, paragraphs, button labels and link targets), grouped by section. The "Kopīgie elementi" page edits the header, footer and cookie notice once for all pages, including the blog layout. Link targets must be `http://`, `https://`, `mailto:`, `tel:` or a relative site path. Blog posts, blog page copy and password are managed from their own sections. Edits are stored in the database, not in the git checkout, so deploys preserve them.
+The page editor exposes the editable text in each page's `<main>`: headings, paragraphs, button labels and link text, grouped by section with plain-language field labels. Link targets and page structure are fixed for the client. The "Kontakti un uzņēmums" page edits company details and contact details (name, tagline, registration number, phone, email, X handle) once, and those values are applied across the header, footer and contact sections of every page, including the blog layout. "Jaunumu lapa" is listed under Lapas alongside the regular pages. Blog posts, blog page copy and password are managed from their own sections. Edits are stored in the database, not in the git checkout, so deploys preserve them.
 
 ## Local preview
 

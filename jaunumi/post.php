@@ -7,7 +7,6 @@ require dirname(__DIR__) . '/inc/bootstrap.php';
 require EBT_ROOT . '/inc/posts.php';
 require EBT_ROOT . '/inc/settings.php';
 require EBT_ROOT . '/inc/layout.php';
-require EBT_ROOT . '/inc/pages.php';
 
 $postSlug = isset($_GET['slug']) && is_string($_GET['slug']) ? $_GET['slug'] : '';
 
@@ -36,7 +35,7 @@ if ($post === null) {
     ebt_footer($base);
     echo '</body>' . "\n</html>\n";
     $output = (string) ob_get_clean();
-    echo ebt_apply_shared_overrides_to_html($output);
+    echo ebt_apply_site_details_to_html($output);
     exit;
 }
 
@@ -128,4 +127,4 @@ ebt_header($base, 'jaunumi');
 ebt_footer($base);
 echo '</body>' . "\n</html>\n";
 $output = (string) ob_get_clean();
-echo ebt_apply_shared_overrides_to_html($output);
+echo ebt_apply_site_details_to_html($output);

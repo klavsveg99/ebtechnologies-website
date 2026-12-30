@@ -6,7 +6,7 @@ declare(strict_types=1);
 
 function ebt_head(string $title, string $description, string $base, string $canonical, string $type = 'website', string $keywords = ''): void
 {
-    $css = $base . 'css/wireframe.css?v=20261231-1';
+    $css = $base . 'css/wireframe.css?v=20261231-2';
     echo '<!DOCTYPE html>' . "\n";
     echo '<html lang="lv">' . "\n";
     echo '<head>' . "\n";
@@ -64,12 +64,6 @@ function ebt_footer(string $base): void
     echo '        <p class="brand">EB Technologies</p>' . "\n";
     echo '        <p>ES fondu un valsts atbalsta piesaiste, projektu vadība un inovāciju attīstība kopš 2020. gada.</p>' . "\n";
     echo '        <p><a href="https://x.com/EdgarsBabris" target="_blank" rel="noopener">X: @EdgarsBabris</a></p>' . "\n";
-    echo '      </div>' . "\n";
-    echo '      <div>' . "\n";
-    echo '        <h2 class="footer-heading">Pakalpojumi</h2>' . "\n";
-    echo '        <ul class="footer-list">' . "\n";
-    echo '          <li><a href="/pakalpojumi/#atbalsts">Atbalsta piesaiste</a></li>' . "\n";
-    echo '        </ul>' . "\n";
     echo '      </div>' . "\n";
     echo '      <div>' . "\n";
     echo '        <h2 class="footer-heading">Uzņēmums</h2>' . "\n";

@@ -1622,7 +1622,7 @@ h4 {
 
 .footer-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 0.7fr));
+  grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 0.7fr));
   gap: 40px;
 }
 

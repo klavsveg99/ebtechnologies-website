@@ -69,4 +69,14 @@ function ebt_post_string(string $name): string
     return is_string($value) ? trim($value) : '';
 }
 
+function ebt_dom_load(string $html): ?DOMDocument
+{
+    $dom = new DOMDocument('1.0', 'UTF-8');
+    $previous = libxml_use_internal_errors(true);
+    $ok = $dom->loadHTML($html, LIBXML_HTML_NODEFDTD);
+    libxml_clear_errors();
+    libxml_use_internal_errors($previous);
+    return $ok ? $dom : null;
+}
+
 require_once EBT_ROOT . '/inc/db.php';

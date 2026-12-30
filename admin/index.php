@@ -19,7 +19,7 @@ $recent = array_slice($posts, 0, 5);
     <div class="grid-2">
       <div class="panel">
         <h2 style="margin-top: 0;">Lapas</h2>
-        <p class="hint">Sākums, pakalpojumi, par mums, kontakti un politikas.</p>
+        <p class="hint">Sākums, pakalpojumi, par mums, kontakti, politikas, Jaunumu lapa un uzņēmuma/kontaktu dati.</p>
         <p><a class="button" href="/admin/pages.php">Atvērt lapas</a></p>
       </div>
       <div class="panel">

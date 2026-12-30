@@ -5,7 +5,6 @@ require dirname(__DIR__) . '/inc/bootstrap.php';
 require EBT_ROOT . '/inc/posts.php';
 require EBT_ROOT . '/inc/settings.php';
 require EBT_ROOT . '/inc/layout.php';
-require EBT_ROOT . '/inc/pages.php';
 
 $perPage = 6;
 $page = isset($_GET['page']) ? (int) $_GET['page'] : 1;
@@ -90,4 +89,4 @@ echo '  <script src="' . e($base) . 'js/blog.js?v=20261119-2"></script>' . "\n";
 echo '</body>' . "\n";
 echo '</html>' . "\n";
 $output = (string) ob_get_clean();
-echo ebt_apply_shared_overrides_to_html($output);
+echo ebt_apply_site_details_to_html($output);
