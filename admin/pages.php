@@ -20,6 +20,13 @@ $urls = ebt_page_urls();
       </thead>
       <tbody>
 <?php foreach (ebt_page_names() as $name => $label): ?>
+<?php if ($name === 'shared'): ?>
+        <tr>
+          <td>Jaunumu lapa</td>
+          <td><a href="/jaunumi/" target="_blank" rel="noopener">/jaunumi/</a></td>
+          <td class="actions"><a class="button button--small" href="/admin/settings.php">Labot tekstu</a></td>
+        </tr>
+<?php endif; ?>
         <tr>
           <td><?= e($label) ?></td>
           <td><a href="<?= e($urls[$name]) ?>" target="_blank" rel="noopener"><?= e($urls[$name]) ?></a></td>

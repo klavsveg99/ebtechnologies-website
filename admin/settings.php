@@ -31,12 +31,17 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
 
 $settings = ebt_settings();
 
-ebt_admin_head('Jaunumu lapa', 'settings');
+ebt_admin_head('Jaunumu lapa', 'pages');
 ebt_flash();
 if (!empty($saveError)) {
     echo '    <p class="flash flash--error">' . e($saveError) . '</p>' . "\n";
 }
 ?>
+
+    <div class="toolbar">
+      <a class="hint" href="/admin/pages.php">← Visas lapas</a>
+      <a class="hint" href="/jaunumi/" target="_blank" rel="noopener">Skatīt lapu</a>
+    </div>
 
     <p class="lead">Teksti, kas parādās jaunumu sarakstā un katra raksta beigās. Rakstu saturs tiek labots sadaļā Jaunumi.</p>
 

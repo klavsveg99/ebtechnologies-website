@@ -9,7 +9,6 @@ function ebt_admin_head(string $title, string $active = ''): void
     $nav = [
         'pages' => ['Lapas', '/admin/pages.php'],
         'posts' => ['Jaunumi', '/admin/posts.php'],
-        'settings' => ['Jaunumu lapa', '/admin/settings.php'],
         'password' => ['Parole', '/admin/password.php'],
     ];
     echo '<!DOCTYPE html>' . "\n";
