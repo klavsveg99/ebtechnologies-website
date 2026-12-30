@@ -1188,6 +1188,7 @@ h4 {
 .news-card .tag {
   align-self: start;
   margin-bottom: 18px;
+  text-transform: none;
 }
 
 .news-card h3 {

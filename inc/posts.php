@@ -222,10 +222,25 @@ function ebt_post_year(array $post): string
     return substr((string) $post['date'], 0, 4);
 }
 
+function ebt_post_months(): array
+{
+    return [1 => 'janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs',
+        'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris'];
+}
+
+function ebt_post_month_label(array $post): string
+{
+    $time = strtotime((string) $post['date']);
+    if ($time === false) {
+        return (string) $post['date'];
+    }
+    $months = ebt_post_months();
+    return date('Y', $time) . '. g. ' . $months[(int) date('n', $time)];
+}
+
 function ebt_post_date_label(array $post): string
 {
-    $months = [1 => 'janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs',
-        'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris'];
+    $months = ebt_post_months();
     $time = strtotime((string) $post['date']);
     if ($time === false) {
         return (string) $post['date'];
@@ -290,7 +305,7 @@ function ebt_post_card(array $post, string $base): string
 {
     $url = $base . 'jaunumi/' . rawurlencode($post['slug']) . '/';
     $html = '<article class="news-card">' . "\n";
-    $html .= '  <span class="tag">' . e(ebt_post_year($post)) . '</span>' . "\n";
+    $html .= '  <span class="tag">' . e(ebt_post_month_label($post)) . '</span>' . "\n";
     $html .= '  <h3><a href="' . e($url) . '">' . e($post['title']) . '</a></h3>' . "\n";
     $html .= '  <p>' . e($post['excerpt']) . '</p>' . "\n";
     $html .= '  <a class="arrow-link" href="' . e($url) . '">Lasīt vairāk</a>' . "\n";
