@@ -59,7 +59,7 @@ ebt_header($base, 'jaunumi');
     </div>
 
     <header class="page-head">
-      <div class="wrap wrap--small article-body">
+      <div class="wrap wrap--mid article-body">
         <div class="article-meta">
           <span class="tag"><?= e(ebt_post_year($post)) ?></span>
           <time datetime="<?= e($post['date']) ?>"><?= e(ebt_post_date_label($post)) ?></time>
