@@ -68,7 +68,7 @@ ebt_header($base, 'jaunumi');
     </section>
 
     <section class="section section--inverse">
-      <div class="wrap wrap--mid cta">
+      <div class="wrap cta">
         <div>
           <p class="section-label">Aktuāli</p>
           <h2>Neesat pārliecināts, kura programma ir piemērota?</h2>
