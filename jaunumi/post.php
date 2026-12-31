@@ -50,16 +50,15 @@ ebt_head($post['title'], $post['excerpt'], $base, $canonical, 'article', implode
 ebt_header($base, 'jaunumi');
 ?>
 
-    <div class="wrap breadcrumbs">
-      <ol>
-        <li><a href="<?= e($base) ?>">Sākums</a></li>
-        <li><a href="<?= e($base) ?>jaunumi/">Jaunumi</a></li>
-        <li><?= e($post['title']) ?></li>
-      </ol>
-    </div>
-
     <header class="page-head">
-      <div class="wrap article-body">
+      <div class="wrap wrap--mid article-body">
+        <div class="breadcrumbs">
+          <ol>
+            <li><a href="<?= e($base) ?>">Sākums</a></li>
+            <li><a href="<?= e($base) ?>jaunumi/">Jaunumi</a></li>
+            <li><?= e($post['title']) ?></li>
+          </ol>
+        </div>
         <div class="article-meta">
           <span class="tag"><?= e(ebt_post_year($post)) ?></span>
           <time datetime="<?= e($post['date']) ?>"><?= e(ebt_post_date_label($post)) ?></time>
@@ -73,7 +72,7 @@ ebt_header($base, 'jaunumi');
     </header>
 
     <section class="section">
-      <div class="wrap article-body">
+      <div class="wrap wrap--mid article-body">
 <?= ebt_render_body((string) $post['body']) ?>
 <?php if ($keywords): ?>
         <ul class="keyword-list" aria-label="Atslēgvārdi">
@@ -88,7 +87,7 @@ ebt_header($base, 'jaunumi');
 
 <?php if ($previous !== null || $next !== null): ?>
     <nav class="section section--tight post-nav" aria-label="Citi raksti">
-      <div class="wrap">
+      <div class="wrap wrap--mid">
         <div class="post-nav-grid">
 <?php if ($previous !== null): ?>
           <a class="post-nav-item" href="<?= e($base) ?>jaunumi/<?= e(rawurlencode($previous['slug'])) ?>/" rel="prev">
@@ -111,7 +110,7 @@ ebt_header($base, 'jaunumi');
 <?php endif; ?>
 
     <section class="section section--inverse">
-      <div class="wrap cta">
+      <div class="wrap wrap--mid cta">
         <div>
           <p class="section-label">Jautājumi</p>
           <h2><?= e(ebt_setting('post_cta_title')) ?></h2>

@@ -1584,6 +1584,11 @@ h4 {
   max-width: 24ch;
 }
 
+.page-head .breadcrumbs {
+  padding-top: 0;
+  margin-bottom: 25px;
+}
+
 .article-body > * + * {
   margin-top: 20px;
 }
