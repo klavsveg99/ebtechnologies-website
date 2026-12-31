@@ -51,7 +51,7 @@ ebt_header($base, 'jaunumi');
 ?>
 
     <header class="page-head">
-      <div class="wrap wrap--mid article-body">
+      <div class="wrap article-body">
         <div class="breadcrumbs">
           <ol>
             <li><a href="<?= e($base) ?>">Sākums</a></li>
@@ -72,7 +72,7 @@ ebt_header($base, 'jaunumi');
     </header>
 
     <section class="section">
-      <div class="wrap wrap--mid article-body">
+      <div class="wrap article-body">
 <?= ebt_render_body((string) $post['body']) ?>
 <?php if ($keywords): ?>
         <ul class="keyword-list" aria-label="Atslēgvārdi">

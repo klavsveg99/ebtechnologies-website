@@ -39,16 +39,14 @@ ebt_head(
 ebt_header($base, 'jaunumi');
 ?>
 
-    <div class="wrap breadcrumbs">
-      <ol>
-        <li><a href="<?= e($base) ?>">Sākums</a></li>
-        <li>Jaunumi</li>
-      </ol>
-    </div>
-
     <section class="page-head">
-      <div class="wrap wrap--mid">
-        <p class="eyebrow">Jaunumi</p>
+      <div class="wrap">
+        <nav class="eyebrow breadcrumbs" aria-label="Atrašanās vieta">
+          <ol>
+            <li><a href="<?= e($base) ?>">Sākums</a></li>
+            <li>Jaunumi</li>
+          </ol>
+        </nav>
         <h1><?= e(ebt_setting('news_title')) ?></h1>
         <p class="lead"><?= e(ebt_setting('news_lead')) ?></p>
       </div>

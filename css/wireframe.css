@@ -1574,6 +1574,18 @@ h4 {
   text-decoration: underline;
 }
 
+.article-body .breadcrumbs li + li {
+  margin-top: 0;
+}
+
+.page-head .eyebrow.breadcrumbs {
+  margin-bottom: 18px;
+}
+
+.eyebrow.breadcrumbs ol {
+  align-items: center;
+}
+
 /* Article */
 
 .page-head {
