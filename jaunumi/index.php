@@ -63,7 +63,7 @@ ebt_header($base, 'jaunumi');
         <div id="news-pagination">
 <?= $pagination ?>
         </div>
-        <p class="note" style="margin-top: 32px;"><?= e(ebt_setting('news_note')) ?></p>
+        <p class="note"><?= e(ebt_setting('news_note')) ?></p>
       </div>
     </section>
 

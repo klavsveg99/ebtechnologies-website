@@ -476,6 +476,7 @@ h4 {
 /* Panels, facts and pull quotes */
 
 .note {
+  margin-top: 40px;
   padding: 18px 22px;
   border-left: 2px solid var(--ink);
   background: var(--tint);
